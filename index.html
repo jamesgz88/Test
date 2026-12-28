@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smiley face</title>
-<meta name="claude:search" content="A single big smiley face in the middle of the page. It starts yellow, and clicking or tapping it turns it pink; click again to switch back. A simple playful click toy.">
+<meta name="claude:search" content="A single big smiley face in the middle of the page. It starts yellow, and each click or tap cycles it from yellow to pink to green and back to yellow. A simple playful click toy.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1d1a2b);--ink:light-dark(#2a2333,#f5f0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,13 +17,14 @@ button:hover svg{transform:scale(1.04)}
 button:active svg{transform:scale(.96)}
 .face{fill:#ffd21f;transition:fill .3s}
 .pink .face{fill:#ff7eb6}
+.green .face{fill:#3ccf6e}
 p{margin:24px 0 0;opacity:.75}
 @media(prefers-reduced-motion:reduce){svg,.face{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <button id="smiley" aria-label="Smiley face, yellow. Click to turn it pink." aria-pressed="false">
+  <button id="smiley" aria-label="Smiley face, yellow. Click to turn it pink.">
     <svg viewBox="0 0 200 200" aria-hidden="true">
       <circle class="face" cx="100" cy="100" r="92" stroke="#2a2333" stroke-width="6"/>
       <ellipse cx="70" cy="78" rx="10" ry="16" fill="#2a2333"/>
@@ -36,10 +37,13 @@ p{margin:24px 0 0;opacity:.75}
 <script>
 {
   const btn = document.getElementById('smiley');
+  const colors = ['yellow', 'pink', 'green'];
+  let i = 0;
   btn.addEventListener('click', () => {
-    const pink = btn.classList.toggle('pink');
-    btn.setAttribute('aria-pressed', pink);
-    btn.setAttribute('aria-label', pink ? 'Smiley face, pink. Click to turn it yellow.' : 'Smiley face, yellow. Click to turn it pink.');
+    btn.classList.remove(colors[i]);
+    i = (i + 1) % colors.length;
+    btn.classList.add(colors[i]);
+    btn.setAttribute('aria-label', `Smiley face, ${colors[i]}. Click to turn it ${colors[(i + 1) % colors.length]}.`);
   });
 }
 </script>
