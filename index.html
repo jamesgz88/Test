@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smiley face</title>
-<meta name="claude:search" content="A single big smiley face in the middle of the page. It starts yellow, and each click or tap cycles it from yellow to pink to green and back to yellow. A simple playful click toy.">
+<meta name="claude:search" content="A single big smiley face in the middle of the page. It starts yellow, and each click or tap cycles it from yellow to pink to green and back to yellow; after five clicks the background turns into an animated rainbow. A simple playful click toy.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1d1a2b);--ink:light-dark(#2a2333,#f5f0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,7 +19,10 @@ button:active svg{transform:scale(.96)}
 .pink .face{fill:#ff7eb6}
 .green .face{fill:#3ccf6e}
 p{margin:24px 0 0;opacity:.75}
-@media(prefers-reduced-motion:reduce){svg,.face{transition:none}}
+body.rainbow{background:linear-gradient(120deg,#ff4d4d,#ff9f1c,#ffe14d,#4ade80,#38bdf8,#818cf8,#e879f9,#ff4d4d);background-size:300% 300%;animation:shift 8s linear infinite}
+body.rainbow p{color:#2a2333;opacity:1;font-weight:600}
+@keyframes shift{to{background-position:300% 50%}}
+@media(prefers-reduced-motion:reduce){svg,.face{transition:none}body.rainbow{animation:none}}
 </style>
 </head>
 <body>
@@ -38,11 +41,12 @@ p{margin:24px 0 0;opacity:.75}
 {
   const btn = document.getElementById('smiley');
   const colors = ['yellow', 'pink', 'green'];
-  let i = 0;
+  let i = 0, clicks = 0;
   btn.addEventListener('click', () => {
     btn.classList.remove(colors[i]);
     i = (i + 1) % colors.length;
     btn.classList.add(colors[i]);
+    if (++clicks === 5) document.body.classList.add('rainbow');
     btn.setAttribute('aria-label', `Smiley face, ${colors[i]}. Click to turn it ${colors[(i + 1) % colors.length]}.`);
   });
 }
